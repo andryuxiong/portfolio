@@ -8,7 +8,7 @@ const Footer = () => {
     <Box as="footer" id="footer" py={10} textAlign="center">
 
       <HStack spacing={6} justify="center" mb={4}>
-        <IconButton as="a" href="https://www.linkedin.com/in/andrew-xiong02/" target="_blank" rel="noopener noreferrer"
+        <IconButton as="a" href="https://www.linkedin.com/in/xiongandrew02/" target="_blank" rel="noopener noreferrer"
             icon={<FaLinkedin />}
             aria-label="LinkedIn"
             variant="ghost"

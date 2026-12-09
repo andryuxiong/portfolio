@@ -15,7 +15,7 @@ import {
   useColorModeValue,
   VStack,
 } from '@chakra-ui/react';
-import { FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6';
+import { FaArrowUpRightFromSquare, FaGithub, FaLock } from 'react-icons/fa6';
 import { motion } from 'framer-motion';
 
 const MotionBox = motion(Box);
@@ -28,6 +28,7 @@ const ProjectCard = ({
   highlights = [],
   github,
   demo,
+  isPrivate = false,
   image,
   imageFit = 'cover',
   techStack = [],
@@ -140,31 +141,45 @@ const ProjectCard = ({
         </Flex>
 
         {(github || demo) && (
-          <HStack spacing={3} pt={1}>
-            {github && (
-              <Link href={github} isExternal _hover={{ textDecoration: 'none' }}>
-                <HStack
-                  bg={buttonBg}
-                  color={buttonColor}
-                  px={4}
-                  py={2}
-                  borderRadius="full"
-                  spacing={2}
+          <VStack align="start" spacing={2} pt={1}>
+            <HStack spacing={3} flexWrap="wrap">
+              {github && (
+                <Link
+                  href={github}
+                  isExternal
+                  _hover={{ textDecoration: 'none' }}
+                  title={isPrivate ? 'Private GitHub repository — access required' : undefined}
                 >
-                  <Icon as={FaGithub} />
-                  <Text fontSize="sm" fontWeight="semibold">Source</Text>
-                </HStack>
-              </Link>
+                  <HStack
+                    bg={buttonBg}
+                    color={buttonColor}
+                    px={4}
+                    py={2}
+                    borderRadius="full"
+                    spacing={2}
+                  >
+                    <Icon as={isPrivate ? FaLock : FaGithub} />
+                    <Text fontSize="sm" fontWeight="semibold">
+                      {isPrivate ? 'Source (Private)' : 'Source'}
+                    </Text>
+                  </HStack>
+                </Link>
+              )}
+              {demo && (
+                <Link href={demo} isExternal _hover={{ textDecoration: 'none' }}>
+                  <HStack px={4} py={2} spacing={2}>
+                    <Text fontSize="sm" fontWeight="semibold">Live demo</Text>
+                    <Icon as={FaArrowUpRightFromSquare} boxSize={3} />
+                  </HStack>
+                </Link>
+              )}
+            </HStack>
+            {isPrivate && (
+              <Text fontSize="xs" color={mutedColor}>
+                Private repository — access available on request.
+              </Text>
             )}
-            {demo && (
-              <Link href={demo} isExternal _hover={{ textDecoration: 'none' }}>
-                <HStack px={4} py={2} spacing={2}>
-                  <Text fontSize="sm" fontWeight="semibold">Live demo</Text>
-                  <Icon as={FaArrowUpRightFromSquare} boxSize={3} />
-                </HStack>
-              </Link>
-            )}
-          </HStack>
+          </VStack>
         )}
       </VStack>
     </MotionBox>

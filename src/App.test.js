@@ -50,6 +50,13 @@ test('renders the current portfolio introduction', () => {
       'a[href="https://drive.google.com/file/d/1U6rmfZ1_i4wypW7DAFumhqrY853p4E67/view?usp=sharing"]'
     )
   ).toBeTruthy();
+  expect(
+    container.querySelector('a[href="https://www.linkedin.com/in/xiongandrew02/"]')
+  ).toBeTruthy();
+  expect(container.querySelector('a[href*="andrew-xiong02"]')).toBeNull();
+  expect(screen.getByText(/86% retrieval accuracy/i)).toBeTruthy();
+  expect(screen.getByText('AWS')).toBeTruthy();
+  expect(container.textContent).not.toMatch(/763.*221.*1684/);
 });
 
 test('preserves contact details after failure, prevents duplicate sends, and supports retry', async () => {
@@ -110,4 +117,16 @@ test('unknown routes offer a working way home', async () => {
   expect(screen.getByRole('heading', { name: 'Page not found' })).toBeTruthy();
   fireEvent.click(screen.getByRole('link', { name: 'Back to home' }));
   await screen.findByRole('heading', { name: 'Andrew Xiong' });
+});
+
+test('marks private repositories clearly and serves updated Ask Andrew answers', () => {
+  window.history.replaceState({}, '', '/projects');
+  renderApp();
+  expect(screen.getAllByText('Source (Private)').length).toBe(2);
+  expect(screen.getByText(/shipped to 20\+ users/i)).toBeTruthy();
+
+  window.history.replaceState({}, '', '/ask-andrew');
+  renderApp();
+  fireEvent.click(screen.getByRole('button', { name: 'How can I contact you?' }));
+  expect(screen.getAllByText(/linkedin\.com\/in\/xiongandrew02/i).length).toBeGreaterThan(0);
 });

@@ -1,44 +1,85 @@
 import { Box, Heading, SimpleGrid, VStack, Text, Container, useColorModeValue } from '@chakra-ui/react';
-import { FaPython, FaJava, FaReact, FaGitAlt, FaDatabase, FaHtml5, FaRobot } from 'react-icons/fa';
-import { SiCplusplus, SiMysql, SiSpring, SiNextdotjs, SiFastapi, SiTensorflow } from 'react-icons/si';
+import {
+  FaPython,
+  FaJava,
+  FaReact,
+  FaGitAlt,
+  FaDatabase,
+  FaHtml5,
+  FaRobot,
+  FaAws,
+  FaDocker,
+  FaLinux,
+  FaPhp,
+} from 'react-icons/fa';
+import {
+  SiCplusplus,
+  SiMysql,
+  SiSpring,
+  SiNextdotjs,
+  SiFastapi,
+  SiTensorflow,
+  SiTypescript,
+  SiPostgresql,
+  SiElectron,
+  SiSupabase,
+  SiSqlite,
+  SiGithubactions,
+} from 'react-icons/si';
 import { motion } from 'framer-motion';
 
 const MotionBox = motion(Box);
 
 const skills = [
   {
-    group: 'Frontend Development',
-    items: [
-      { name: 'React', icon: FaReact },
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'HTML/CSS', icon: FaHtml5 },
-      { name: 'TypeScript/JS', icon: FaReact },
-      { name: 'React Native', icon: FaReact },
-      { name: 'Expo', icon: FaReact },
-    ],
-  },
-  {
-    group: 'Backend Development',
+    group: 'Languages',
     items: [
       { name: 'Python', icon: FaPython },
+      { name: 'TypeScript/JS', icon: SiTypescript },
+      { name: 'SQL', icon: FaDatabase },
       { name: 'Java', icon: FaJava },
       { name: 'C++', icon: SiCplusplus },
-      { name: 'FastAPI', icon: SiFastapi },
-      { name: 'Spring Boot', icon: SiSpring },
-      { name: 'SQL/MySQL', icon: SiMysql },
-      { name: 'PostgreSQL', icon: FaDatabase },
-      { name: 'REST APIs', icon: FaDatabase },
+      { name: 'PHP', icon: FaPhp },
+      { name: 'HTML/CSS', icon: FaHtml5 },
     ],
   },
   {
-    group: 'AI and Data',
+    group: 'Frameworks & Backend',
+    items: [
+      { name: 'FastAPI', icon: SiFastapi },
+      { name: 'React', icon: FaReact },
+      { name: 'Electron', icon: SiElectron },
+      { name: 'React Native', icon: FaReact },
+      { name: 'Next.js', icon: SiNextdotjs },
+      { name: 'Expo', icon: FaReact },
+      { name: 'Spring Boot', icon: SiSpring },
+      { name: 'SQLAlchemy', icon: FaDatabase },
+    ],
+  },
+  {
+    group: 'Cloud & Data',
+    items: [
+      { name: 'AWS', icon: FaAws },
+      { name: 'Docker', icon: FaDocker },
+      { name: 'GitHub Actions', icon: SiGithubactions },
+      { name: 'Git/GitHub', icon: FaGitAlt },
+      { name: 'Linux', icon: FaLinux },
+      { name: 'PostgreSQL / PostGIS', icon: SiPostgresql },
+      { name: 'MySQL', icon: SiMysql },
+      { name: 'SQLite / Supabase', icon: SiSupabase },
+    ],
+  },
+  {
+    group: 'AI & Retrieval',
     items: [
       { name: 'RAG', icon: FaRobot },
-      { name: 'LLM Inference', icon: FaRobot },
+      { name: 'Knowledge Graphs', icon: FaDatabase },
+      { name: 'Vector DBs / Chroma', icon: SiSqlite },
+      { name: 'llama.cpp / LLMs', icon: FaRobot },
+      { name: 'QLoRA', icon: FaRobot },
+      { name: 'RAGAS', icon: FaRobot },
       { name: 'TensorFlow', icon: SiTensorflow },
-      { name: 'Pandas/NumPy', icon: FaPython },
-      { name: 'Chroma/MiniLM', icon: FaDatabase },
-      { name: 'Git/GitHub', icon: FaGitAlt },
+      { name: 'NumPy / Pandas', icon: FaPython },
     ],
   },
 ];
@@ -49,10 +90,11 @@ const SkillItem = ({ name, icon: Icon, bgColor, hoverBgColor, iconColor }) => (
     p={3}
     borderRadius="lg"
     bg={bgColor}
+    textAlign="center"
     _hover={{
       bg: hoverBgColor,
       transform: 'scale(1.05)',
-      transition: 'all 0.2s ease-in-out'
+      transition: 'all 0.2s ease-in-out',
     }}
   >
     <Icon size={24} color={iconColor} />
@@ -92,16 +134,16 @@ const Skills = () => {
             borderRadius: 'full',
           }}
         >
-        Skills
-      </Heading>
+          Skills
+        </Heading>
 
-        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6} w="100%">
+        <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6} w="100%">
           {skills.map((group, groupIndex) => (
             <MotionBox
-            key={group.group}
+              key={group.group}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: groupIndex * 0.2 }}
+              transition={{ duration: 0.5, delay: groupIndex * 0.1 }}
               viewport={{ once: true }}
             >
               <Box
@@ -111,10 +153,11 @@ const Skills = () => {
                 boxShadow="lg"
                 border="1px solid"
                 borderColor={cardBorder}
+                h="100%"
                 _hover={{
                   transform: 'translateY(-2px)',
                   boxShadow: 'xl',
-                  transition: 'all 0.2s ease-in-out'
+                  transition: 'all 0.2s ease-in-out',
                 }}
               >
                 <Heading
@@ -122,10 +165,10 @@ const Skills = () => {
                   size="md"
                   mb={6}
                   color={accentColor}
-              textAlign="center"
+                  textAlign="center"
                   fontWeight="semibold"
-            >
-              {group.group}
+                >
+                  {group.group}
                 </Heading>
                 <SimpleGrid columns={2} spacing={4}>
                   {group.items.map((skill, index) => (
@@ -133,7 +176,7 @@ const Skills = () => {
                       key={skill.name}
                       initial={{ opacity: 0, scale: 0.9 }}
                       whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3, delay: index * 0.1 }}
+                      transition={{ duration: 0.3, delay: index * 0.05 }}
                       viewport={{ once: true }}
                     >
                       <SkillItem
@@ -143,15 +186,15 @@ const Skills = () => {
                         iconColor={iconColor}
                       />
                     </MotionBox>
-              ))}
-            </SimpleGrid>
-          </Box>
+                  ))}
+                </SimpleGrid>
+              </Box>
             </MotionBox>
-        ))}
-      </SimpleGrid>
+          ))}
+        </SimpleGrid>
       </Container>
     </Box>
-);
+  );
 };
 
 export default Skills;

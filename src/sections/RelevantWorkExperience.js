@@ -140,7 +140,7 @@ const RelevantWorkExperience = () => {
                 
                 <HStack spacing={2} flexWrap="wrap" mb={2}>
                   {[
-                    'Python', 'FastAPI', 'React', 'RAG', 'Graph Data', 'Local LLMs'
+                    'Python', 'TypeScript', 'React', 'Electron', 'FastAPI', 'RAG', 'Graph Data', 'llama.cpp', 'QLoRA'
                   ].map((tech, idx) => (
                     <MotionBox
                       key={idx}
@@ -169,13 +169,16 @@ const RelevantWorkExperience = () => {
                 </HStack>
                 
                 <Text mb={3} color={contentTextColor}>
-                  Engineered an internal RAG and graph-data system for querying semiconductor datasheets and process design kits, enabling document-grounded answers for engineering workflows.
+                  Engineered and shipped full-stack desktop and web applications using Electron, React, TypeScript, and FastAPI, integrating local open-source LLM streaming via llama.cpp to generate editable LaTeX, SVG, and PDF output for engineering and marketing teams at zero per-token API cost.
                 </Text>
                 <Text mb={3} color={contentTextColor}>
-                  Built preprocessing, chunking, and semantic-tagging pipelines for Liberty files so engineers could query design specifications through natural language.
+                  Engineered internal RAG and graph-database search systems for real-time Q&amp;A over semiconductor datasheets and process design kits (PDKs), achieving 86% retrieval accuracy on internal benchmarks and adoption by 30+ engineers.
                 </Text>
                 <Text mb={3} color={contentTextColor}>
-                  Developed React and FastAPI applications that extracted text and images from technical documents, retrieved contextual chunks, streamed local Mixtral responses, and generated editable LaTeX, SVG, and PDF content.
+                  Built automated document ingestion and preprocessing pipelines (text extraction, chunking, and semantic tagging) to cut manual workload by 70%, and developed a domain-adapted Liberty (.lib) parsing tool so engineers could query hardware specifications directly with less reliance on costly EDA tools.
+                </Text>
+                <Text mb={3} color={contentTextColor}>
+                  Fine-tuned locally hosted LLMs via QLoRA and benchmarked LLaMA, Qwen, and Mixtral models to optimize token efficiency and inference speed for production deployment.
                 </Text>
               </Box>
             </VerticalTimelineElement>

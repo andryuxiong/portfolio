@@ -14,27 +14,27 @@ const questions = [
   {
     question: 'What did you build during your internship?',
     answer:
-      'At Trusted Semiconductor Solutions, I built internal RAG and graph-data workflows for semiconductor documents, preprocessing and semantic-tagging pipelines for Liberty files, and React/FastAPI applications that supported document extraction, local Mixtral responses, and editable technical-marketing content.',
+      'At Trusted Semiconductor Solutions (May–August 2025), I engineered and shipped full-stack desktop and web applications with Electron, React, TypeScript, and FastAPI that integrated local open-source LLM streaming via llama.cpp to generate editable LaTeX, SVG, and PDF outputs at zero per-token API cost. I also built internal RAG and graph-database Q&A systems over semiconductor datasheets and PDKs (86% retrieval accuracy, adopted by 30+ engineers), automated ingestion/chunking/semantic-tagging pipelines cutting manual workload by 70%, created a domain-adapted Liberty (.lib) parser, and fine-tuned/benchmarked LLaMA, Qwen, and Mixtral models via QLoRA.',
   },
   {
     question: 'What is the RAG Evaluation Platform?',
     answer:
-      'It is Andrew\'s ICS 499 capstone: a PHP, Python, MySQL, and Chroma research platform that compares semantic retrieval with a keyword baseline. It supports eight provider-free metrics, Gemini judging, RAGAS, human review, and saved evidence for questions, contexts, model settings, evaluator attempts, tokens, and costs.',
+      'It is my ICS 499 capstone project: a full-stack Python, PHP, MySQL, and Chroma experimentation platform for benchmarking chunking and retrieval strategies, comparing semantic search against MySQL FULLTEXT keyword search and lexical reranking. It implements 8 evaluation metrics (including required-fact coverage, token F1, ROUGE-L, semantic similarity, BERTScore, source accuracy, and refusal correctness) alongside structured Gemini judging, RAGAS evaluation, reproducible configuration snapshots, token/cost tracking, and human review.',
   },
   {
     question: 'What makes Northstar technically interesting?',
     answer:
-      'Northstar combines a React/TypeScript interface, FastAPI services, SQLAlchemy, and Alembic with an SSRF-aware public-web crawler. Its estimators return low, central, and high planning ranges with explicit assumptions, provenance, confidence labels, and insufficient-data states instead of presenting guesses as facts.',
+      'Northstar combines a React and TypeScript interface with a FastAPI and SQLAlchemy backend (SQLite/PostgreSQL) and an SSRF-aware web crawler featuring DNS and private-network validation, redirect checks, robots.txt compliance, response-size limits, and crawl throttling. Its versioned traffic, AOV, and revenue estimators return low, central, and high planning ranges with confidence labels, documented assumptions, provenance, and explicit insufficient-data states.',
   },
   {
     question: 'What did you build with Supabase?',
     answer:
-      'Around is my React Native and Expo social-planning prototype. I designed Supabase Auth, PostgreSQL/PostGIS, Row-Level Security, Realtime, and Storage workflows for circles, invitations, plans, voting, chat, availability, privacy, and location sharing, including transactional membership lifecycle functions.',
+      'Around is a cross-platform mobile app I built with React Native, Expo, and TypeScript and shipped to 20+ users. I designed its Supabase backend using Auth, PostgreSQL/PostGIS, Row-Level Security (RLS), Realtime, and Storage for private availability sharing, circles, collaborative plans, time voting, and location-based coordination—including transactional database functions for circle lifecycle workflows and native calendar, contacts, and notification integrations.',
   },
   {
     question: 'What are you strongest at technically?',
     answer:
-      'I am strongest at connecting frontend, backend, data, and AI components into practical applications. My recent work emphasizes React and TypeScript interfaces, Python/FastAPI services, SQL data modeling, retrieval and evaluation pipelines, provenance, and defensive handling of uncertain or incomplete data.',
+      'I am strongest at connecting frontend, backend, data, cloud, and AI components into practical applications. My stack spans Python, TypeScript/JavaScript, SQL, Java, C++, PHP, React, Electron, React Native, Next.js, Expo, FastAPI, Spring Boot, SQLAlchemy, AWS (Lambda, API Gateway, S3, DynamoDB, EC2, IAM, CloudFront), Docker, GitHub Actions, PostgreSQL/PostGIS, MySQL, SQLite, Supabase, RAG, Knowledge Graphs, llama.cpp, QLoRA, Chroma, and RAGAS.',
   },
   {
     question: 'What kind of role are you looking for?',
@@ -44,12 +44,12 @@ const questions = [
   {
     question: 'What is your education?',
     answer:
-      "I earned a Bachelor of Science in Computer Science from Metropolitan State University in August 2026 with a 3.54 GPA. I also earned an Associate of Science in Computer Science from Century College in May 2024 and made the Dean's List.",
+      "I graduated in August 2026 with a Bachelor of Science in Computer Science from Metropolitan State University (3.54 GPA), with core coursework in Data Structures and Algorithms, Operating Systems, Database Management, Computer Networks, Linear Algebra, Statistics, and Artificial Intelligence. I also earned an Associate of Science in Computer Science from Century College in May 2024 and made the Dean's List.",
   },
   {
     question: 'How can I contact you?',
     answer:
-      'Email me at xiongandrew02@gmail.com or connect with me on LinkedIn at linkedin.com/in/andrew-xiong02. My code is available at github.com/andryuxiong.',
+      'Email me at xiongandrew02@gmail.com or connect with me on LinkedIn at linkedin.com/in/xiongandrew02. My public code is available at github.com/andryuxiong, and feel free to reach out if you would like access to private repos like Around or Capitol Pulse.',
   },
 ];
 

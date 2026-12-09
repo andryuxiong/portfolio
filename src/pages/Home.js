@@ -32,7 +32,7 @@ function Home() {
 
   const socialLinks = [
     { icon: FaGithub, href: 'https://github.com/andryuxiong', label: 'GitHub' },
-    { icon: FaLinkedin, href: 'https://www.linkedin.com/in/andrew-xiong02/', label: 'LinkedIn' },
+    { icon: FaLinkedin, href: 'https://www.linkedin.com/in/xiongandrew02/', label: 'LinkedIn' },
     { icon: FaEnvelope, href: 'mailto:xiongandrew02@gmail.com', label: 'Email' },
   ];
 
