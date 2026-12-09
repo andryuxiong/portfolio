@@ -1,157 +1,179 @@
-import { Box, Heading, SimpleGrid, VStack, Text, Container, useColorModeValue } from '@chakra-ui/react';
-import { FaPython, FaJava, FaReact, FaGitAlt, FaDatabase, FaHtml5, FaRobot } from 'react-icons/fa';
-import { SiCplusplus, SiMysql, SiSpring, SiNextdotjs, SiFastapi, SiTensorflow } from 'react-icons/si';
-import { motion } from 'framer-motion';
+import {
+  Box,
+  Container,
+  Flex,
+  Heading,
+  HStack,
+  Icon,
+  SimpleGrid,
+  Tag,
+  TagLabel,
+  Text,
+  useColorModeValue,
+} from '@chakra-ui/react';
+import { FiCloud, FiCode, FiCpu, FiLayers } from 'react-icons/fi';
 
-const MotionBox = motion(Box);
-
-const skills = [
+const skillGroups = [
   {
-    group: 'Frontend Development',
+    title: 'Languages',
+    summary: 'Core programming and query languages used across backend, UI, and systems work.',
+    icon: FiCode,
+    items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Java', 'C++', 'PHP', 'HTML/CSS'],
+  },
+  {
+    title: 'AI & Retrieval',
+    summary: 'Production retrieval pipelines, local inference, fine-tuning, and evaluation frameworks.',
+    icon: FiCpu,
     items: [
-      { name: 'React', icon: FaReact },
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'HTML/CSS', icon: FaHtml5 },
-      { name: 'TypeScript/JS', icon: FaReact },
-      { name: 'React Native', icon: FaReact },
-      { name: 'Expo', icon: FaReact },
+      'RAG',
+      'Knowledge Graphs',
+      'Vector Databases',
+      'Local LLM Inference',
+      'llama.cpp',
+      'QLoRA',
+      'Chroma',
+      'RAGAS',
+      'TensorFlow',
+      'NumPy',
+      'Pandas',
     ],
   },
   {
-    group: 'Backend Development',
+    title: 'Frameworks & Backend',
+    summary: 'Full-stack web, desktop, mobile, and API frameworks.',
+    icon: FiLayers,
     items: [
-      { name: 'Python', icon: FaPython },
-      { name: 'Java', icon: FaJava },
-      { name: 'C++', icon: SiCplusplus },
-      { name: 'FastAPI', icon: SiFastapi },
-      { name: 'Spring Boot', icon: SiSpring },
-      { name: 'SQL/MySQL', icon: SiMysql },
-      { name: 'PostgreSQL', icon: FaDatabase },
-      { name: 'REST APIs', icon: FaDatabase },
+      'FastAPI',
+      'React',
+      'Electron',
+      'React Native',
+      'Next.js',
+      'Expo',
+      'Spring Boot',
+      'SQLAlchemy',
     ],
   },
   {
-    group: 'AI and Data',
+    title: 'Cloud & Data',
+    summary: 'Cloud services, containerization, CI/CD, and relational/geospatial data stores.',
+    icon: FiCloud,
     items: [
-      { name: 'RAG', icon: FaRobot },
-      { name: 'LLM Inference', icon: FaRobot },
-      { name: 'TensorFlow', icon: SiTensorflow },
-      { name: 'Pandas/NumPy', icon: FaPython },
-      { name: 'Chroma/MiniLM', icon: FaDatabase },
-      { name: 'Git/GitHub', icon: FaGitAlt },
+      'AWS (Lambda, API Gateway, S3, DynamoDB, EC2, IAM, CloudFront)',
+      'Docker',
+      'GitHub Actions',
+      'Git / GitHub',
+      'Linux',
+      'PostgreSQL',
+      'PostGIS',
+      'MySQL',
+      'SQLite',
+      'Supabase',
     ],
   },
 ];
 
-const SkillItem = ({ name, icon: Icon, bgColor, hoverBgColor, iconColor }) => (
-  <VStack
-    spacing={2}
-    p={3}
-    borderRadius="lg"
-    bg={bgColor}
-    _hover={{
-      bg: hoverBgColor,
-      transform: 'scale(1.05)',
-      transition: 'all 0.2s ease-in-out'
-    }}
-  >
-    <Icon size={24} color={iconColor} />
-    <Text fontWeight="medium" fontSize="sm">
-      {name}
-    </Text>
-  </VStack>
-);
-
 const Skills = () => {
-  const accentColor = useColorModeValue('minimal.accent', 'minimal.secondary.dark');
-  const cardBg = useColorModeValue('white', 'gray.800');
-  const cardBorder = useColorModeValue('gray.200', 'gray.700');
-  const skillBg = useColorModeValue('gray.50', 'gray.700');
-  const skillHoverBg = useColorModeValue('gray.100', 'gray.600');
-  const iconColor = useColorModeValue('minimal.accent', 'minimal.text.dark');
+  const surfaceBg = useColorModeValue('minimal.surface.light', 'minimal.surface.dark');
+  const subtleBg = useColorModeValue('minimal.subtle.light', 'minimal.subtle.dark');
+  const borderColor = useColorModeValue('minimal.border.light', 'minimal.border.dark');
+  const headingColor = useColorModeValue('minimal.text.light', 'minimal.text.dark');
+  const mutedColor = useColorModeValue('minimal.secondary.light', 'minimal.secondary.dark');
+  const highlightColor = useColorModeValue('#0F766E', '#34D399');
+  const iconBg = useColorModeValue('rgba(15, 118, 110, 0.10)', 'rgba(52, 211, 153, 0.12)');
+  const tagColor = useColorModeValue('#1E293B', '#E2E8F0');
+  const cardShadow = useColorModeValue(
+    '0 10px 30px rgba(15, 23, 42, 0.05)',
+    '0 14px 36px rgba(0, 0, 0, 0.30)'
+  );
 
   return (
-    <Box py={12} id="skills">
-      <Container maxW="container.md">
-        <Heading
-          as="h2"
-          size="lg"
-          textAlign="center"
-          mb={8}
-          color={accentColor}
-          position="relative"
-          _after={{
-            content: '""',
-            position: 'absolute',
-            bottom: '-10px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: '60px',
-            height: '4px',
-            bg: accentColor,
-            borderRadius: 'full',
-          }}
-        >
-        Skills
-      </Heading>
+    <Box as="section" id="skills" py={{ base: 12, md: 16 }}>
+      <Container maxW="1120px" px={{ base: 5, md: 8 }}>
+        <Box mb={{ base: 7, md: 9 }} maxW="660px">
+          <Text
+            fontFamily="mono"
+            fontSize="xs"
+            fontWeight="600"
+            letterSpacing="0.08em"
+            textTransform="uppercase"
+            color={highlightColor}
+            mb={2}
+          >
+            Technical Stack
+          </Text>
+          <Heading
+            as="h2"
+            fontSize={{ base: '2xl', md: '3xl' }}
+            letterSpacing="-0.035em"
+            color={headingColor}
+            mb={2}
+          >
+            Tools I build and ship with.
+          </Heading>
+          <Text fontSize="md" color={mutedColor}>
+            Aligned directly with my résumé and production work across full-stack, mobile, cloud, and applied AI.
+          </Text>
+        </Box>
 
-        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6} w="100%">
-          {skills.map((group, groupIndex) => (
-            <MotionBox
-            key={group.group}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: groupIndex * 0.2 }}
-              viewport={{ once: true }}
+        <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5} w="100%">
+          {skillGroups.map((group) => (
+            <Box
+              key={group.title}
+              bg={surfaceBg}
+              borderRadius="2xl"
+              p={{ base: 5, md: 6 }}
+              boxShadow={cardShadow}
+              border="1px solid"
+              borderColor={borderColor}
             >
-              <Box
-                bg={cardBg}
-                borderRadius="xl"
-                p={6}
-                boxShadow="lg"
-                border="1px solid"
-                borderColor={cardBorder}
-                _hover={{
-                  transform: 'translateY(-2px)',
-                  boxShadow: 'xl',
-                  transition: 'all 0.2s ease-in-out'
-                }}
-              >
-                <Heading
-                  as="h3"
-                  size="md"
-                  mb={6}
-                  color={accentColor}
-              textAlign="center"
-                  fontWeight="semibold"
-            >
-              {group.group}
+              <HStack spacing={3} mb={2.5} align="center">
+                <Flex
+                  w="34px"
+                  h="34px"
+                  borderRadius="lg"
+                  bg={iconBg}
+                  color={highlightColor}
+                  align="center"
+                  justify="center"
+                  flexShrink={0}
+                >
+                  <Icon as={group.icon} boxSize={4} />
+                </Flex>
+                <Heading as="h3" fontSize="lg" letterSpacing="-0.02em" color={headingColor}>
+                  {group.title}
                 </Heading>
-                <SimpleGrid columns={2} spacing={4}>
-                  {group.items.map((skill, index) => (
-                    <MotionBox
-                      key={skill.name}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3, delay: index * 0.1 }}
-                      viewport={{ once: true }}
-                    >
-                      <SkillItem
-                        {...skill}
-                        bgColor={skillBg}
-                        hoverBgColor={skillHoverBg}
-                        iconColor={iconColor}
-                      />
-                    </MotionBox>
-              ))}
-            </SimpleGrid>
-          </Box>
-            </MotionBox>
-        ))}
-      </SimpleGrid>
+              </HStack>
+
+              <Text fontSize="sm" color={mutedColor} mb={4} lineHeight="1.6">
+                {group.summary}
+              </Text>
+
+              <Flex wrap="wrap" gap={2}>
+                {group.items.map((skill) => (
+                  <Tag
+                    key={skill}
+                    size="md"
+                    borderRadius="lg"
+                    bg={subtleBg}
+                    color={tagColor}
+                    fontFamily="mono"
+                    fontSize="12px"
+                    fontWeight="500"
+                    px={3}
+                    py={1.5}
+                    whiteSpace="normal"
+                    lineHeight="1.4"
+                  >
+                    <TagLabel>{skill}</TagLabel>
+                  </Tag>
+                ))}
+              </Flex>
+            </Box>
+          ))}
+        </SimpleGrid>
       </Container>
     </Box>
-);
+  );
 };
 
 export default Skills;

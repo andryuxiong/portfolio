@@ -1,8 +1,10 @@
 import {
   Box,
+  Button,
   Container,
   Flex,
   Heading,
+  HStack,
   Icon,
   Image,
   Link,
@@ -12,188 +14,419 @@ import {
   useColorModeValue,
   VStack,
 } from '@chakra-ui/react';
-import { Typewriter } from 'react-simple-typewriter';
-import { motion } from 'framer-motion';
+import { Link as RouterLink } from 'react-router-dom';
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FiArrowRight, FiArrowUpRight, FiFileText, FiMapPin } from 'react-icons/fi';
 import personalPhoto from '../components/personalphoto.PNG';
 import Skills from '../sections/Skills';
 import ProjectCard from '../components/ProjectCard';
 import RelevantWorkExperience from '../sections/RelevantWorkExperience';
 import Contact from '../sections/Contact';
-import { featuredProjects } from '../data/projects';
-
-const MotionBox = motion(Box);
+import projects, { featuredProjects } from '../data/projects';
+import { IMPACT_HIGHLIGHTS, PROFILE } from '../data/profile';
 
 function Home() {
-  const accentColor = useColorModeValue('minimal.accent', 'minimal.text.dark');
+  const surfaceBg = useColorModeValue('minimal.surface.light', 'minimal.surface.dark');
+  const subtleBg = useColorModeValue('minimal.subtle.light', 'minimal.subtle.dark');
   const textColor = useColorModeValue('minimal.text.light', 'minimal.text.dark');
-  const mutedColor = useColorModeValue('gray.600', 'gray.400');
-  const borderColor = useColorModeValue('rgba(0, 0, 0, 0.14)', 'rgba(255, 255, 255, 0.18)');
+  const mutedColor = useColorModeValue('minimal.secondary.light', 'minimal.secondary.dark');
+  const borderColor = useColorModeValue('minimal.border.light', 'minimal.border.dark');
+  const highlightColor = useColorModeValue('#0F766E', '#34D399');
+  const highlightBg = useColorModeValue('rgba(15, 118, 110, 0.10)', 'rgba(52, 211, 153, 0.12)');
+  const primaryBtnBg = useColorModeValue('#0F172A', '#F8FAFC');
+  const primaryBtnColor = useColorModeValue('#FFFFFF', '#09090B');
+  const primaryBtnHover = useColorModeValue('#1E293B', '#E2E8F0');
+  const ghostHoverBg = useColorModeValue('rgba(15, 23, 42, 0.06)', 'rgba(255, 255, 255, 0.08)');
+  const dotOpacity = useColorModeValue(0.05, 0.07);
+  const heroGlow = useColorModeValue(
+    'radial-gradient(60% 45% at 75% 10%, rgba(15, 118, 110, 0.08) 0%, rgba(250, 249, 246, 0) 70%)',
+    'radial-gradient(60% 45% at 75% 10%, rgba(52, 211, 153, 0.10) 0%, rgba(9, 9, 11, 0) 70%)'
+  );
+  const cardShadow = useColorModeValue(
+    '0 14px 36px rgba(15, 23, 42, 0.06)',
+    '0 18px 44px rgba(0, 0, 0, 0.36)'
+  );
 
   const socialLinks = [
-    { icon: FaGithub, href: 'https://github.com/andryuxiong', label: 'GitHub' },
-    { icon: FaLinkedin, href: 'https://www.linkedin.com/in/andrew-xiong02/', label: 'LinkedIn' },
-    { icon: FaEnvelope, href: 'mailto:xiongandrew02@gmail.com', label: 'Email' },
+    { icon: FaGithub, href: PROFILE.githubUrl, label: 'GitHub', external: true },
+    { icon: FaLinkedin, href: PROFILE.linkedinUrl, label: 'LinkedIn', external: true },
+    { icon: FaEnvelope, href: PROFILE.emailHref, label: 'Email', external: false },
   ];
 
   return (
-    <Box minH="100vh" position="relative">
+    <Box minH="100vh" position="relative" overflowX="clip">
+      {/* Subtle ambient background */}
+      <Box
+        position="absolute"
+        top={0}
+        left={0}
+        right={0}
+        h="640px"
+        backgroundImage={heroGlow}
+        pointerEvents="none"
+        zIndex={0}
+      />
       <Box
         position="absolute"
         inset={0}
-        opacity={useColorModeValue(0.055, 0.08)}
+        opacity={dotOpacity}
         backgroundImage="radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)"
-        backgroundSize="34px 34px"
+        backgroundSize="32px 32px"
         pointerEvents="none"
         zIndex={0}
       />
 
-      <Box as="section" pt={{ base: '120px', md: '145px' }} pb={{ base: 16, md: 20 }} position="relative" zIndex={1}>
-        <Container maxW="1100px" px={{ base: 5, md: 8 }}>
-          <Box mb={{ base: 9, md: 12 }}>
-            <Text
-              fontSize="sm"
-              fontWeight="600"
-              letterSpacing="0.08em"
-              textTransform="uppercase"
-              color={mutedColor}
-            >
-              <Typewriter
-                words={[
-                  'Software engineer',
-                  'Full-stack developer',
-                  'AI software engineer',
-                  'Backend developer',
-                  'Mobile app developer',
-                ]}
-                loop
-                cursor
-                cursorStyle="_"
-                typeSpeed={65}
-                deleteSpeed={40}
-                delaySpeed={2200}
-              />
-            </Text>
-          </Box>
-
+      {/* Hero Section */}
+      <Box
+        as="section"
+        pt={{ base: '98px', md: '132px' }}
+        pb={{ base: 10, md: 14 }}
+        position="relative"
+        zIndex={1}
+      >
+        <Container maxW="1120px" px={{ base: 5, md: 8 }}>
           <Stack
-            direction={{ base: 'column-reverse', md: 'row' }}
-            spacing={{ base: 12, md: 16 }}
-            align={{ base: 'start', md: 'center' }}
+            direction={{ base: 'column', md: 'row' }}
+            spacing={{ base: 8, md: 12 }}
+            align={{ base: 'stretch', md: 'center' }}
             justify="space-between"
           >
-            <VStack align="start" spacing={0} flex="1" maxW="720px">
-              <Heading
-                as="h1"
-                fontSize={{ base: '5xl', md: '6xl' }}
-                lineHeight="1"
-                letterSpacing="-0.065em"
-                fontWeight="700"
+            {/* Left Pitch Column */}
+            <VStack align="start" spacing={0} flex="1" maxW="700px">
+              {/* Availability Pill */}
+              <HStack
+                spacing={2}
+                px={3}
+                py={1.5}
+                borderRadius="full"
+                bg={highlightBg}
+                color={highlightColor}
+                mb={{ base: 5, md: 6 }}
               >
-                Andrew Xiong
-              </Heading>
+                <Box w="7px" h="7px" borderRadius="full" bg={highlightColor} flexShrink={0} />
+                <Text fontFamily="mono" fontSize="xs" fontWeight="600">
+                  {PROFILE.availability}
+                </Text>
+              </HStack>
 
-              <Box w="44px" h="3px" bg={accentColor} mt={6} mb={7} />
+              {/* Mobile inline portrait + Name row; Desktop large display heading */}
+              <HStack spacing={4} align="center" w="100%">
+                <Image
+                  src={personalPhoto}
+                  alt={PROFILE.name}
+                  display={{ base: 'block', md: 'none' }}
+                  w="64px"
+                  h="64px"
+                  borderRadius="2xl"
+                  objectFit="cover"
+                  objectPosition="center 22%"
+                  border="1px solid"
+                  borderColor={borderColor}
+                  flexShrink={0}
+                />
+                <Box>
+                  <Heading
+                    as="h1"
+                    fontSize={{ base: '4xl', sm: '5xl', md: '6xl' }}
+                    lineHeight="1"
+                    letterSpacing="-0.055em"
+                    fontWeight="800"
+                    color={textColor}
+                  >
+                    {PROFILE.name}
+                  </Heading>
+                  <HStack
+                    spacing={1.5}
+                    mt={1.5}
+                    display={{ base: 'flex', md: 'none' }}
+                    color={mutedColor}
+                    fontSize="xs"
+                    fontFamily="mono"
+                  >
+                    <Icon as={FiMapPin} boxSize={3} />
+                    <Text>{PROFILE.location}</Text>
+                  </HStack>
+                </Box>
+              </HStack>
 
               <Text
-                fontSize={{ base: 'xl', md: '2xl' }}
-                lineHeight="1.5"
-                letterSpacing="-0.028em"
+                mt={{ base: 5, md: 6 }}
+                fontSize={{ base: 'lg', md: '2xl' }}
+                fontWeight="500"
+                lineHeight="1.4"
+                letterSpacing="-0.025em"
                 color={textColor}
               >
-                Computer science graduate and software engineer building full-stack systems and applied-AI products.
+                {PROFILE.headline}
               </Text>
 
               <Text
-                mt={5}
-                maxW="650px"
-                fontSize={{ base: 'md', md: 'lg' }}
-                lineHeight="1.8"
+                mt={4}
+                maxW="640px"
+                fontSize={{ base: 'sm', md: 'md' }}
+                lineHeight="1.75"
                 color={mutedColor}
               >
-                At Trusted Semiconductor Solutions, I built internal tools for engineers and marketers working with dense semiconductor data. My recent projects explore reproducible RAG evaluation, evidence-backed commerce research, and privacy-minded social coordination.
+                {PROFILE.summary}
               </Text>
 
-              <Flex mt={8} gap={5} align="center">
-                {socialLinks.map(({ icon, href, label }) => (
-                  <Link
-                    key={label}
-                    href={href}
-                    isExternal={href.startsWith('http')}
-                    aria-label={label}
-                    color={accentColor}
-                    _hover={{ opacity: 0.55, transform: 'translateY(-2px)' }}
-                    transition="all 0.2s ease"
-                  >
-                    <Icon as={icon} boxSize={5} />
+              {/* Primary Recruiter CTAs */}
+              <Flex mt={{ base: 6, md: 8 }} gap={3} wrap="wrap" align="center" w="100%">
+                <Button
+                  as={RouterLink}
+                  to="/projects"
+                  size="md"
+                  px={5}
+                  borderRadius="full"
+                  bg={primaryBtnBg}
+                  color={primaryBtnColor}
+                  fontWeight="600"
+                  fontSize="sm"
+                  rightIcon={<FiArrowRight />}
+                  _hover={{ bg: primaryBtnHover, transform: 'translateY(-1px)' }}
+                  transition="all 0.18s ease"
+                >
+                  View Projects
+                </Button>
+
+                <Button
+                  as="a"
+                  href={PROFILE.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="md"
+                  px={5}
+                  borderRadius="full"
+                  variant="outline"
+                  borderColor={borderColor}
+                  bg={surfaceBg}
+                  color={textColor}
+                  fontWeight="600"
+                  fontSize="sm"
+                  leftIcon={<FiFileText />}
+                  rightIcon={<FiArrowUpRight />}
+                  _hover={{ bg: subtleBg, transform: 'translateY(-1px)' }}
+                  transition="all 0.18s ease"
+                >
+                  Resume
+                </Button>
+
+                <Button
+                  as={RouterLink}
+                  to="/#contact"
+                  size="md"
+                  px={5}
+                  borderRadius="full"
+                  variant="ghost"
+                  color={textColor}
+                  fontWeight="600"
+                  fontSize="sm"
+                  _hover={{ bg: ghostHoverBg }}
+                >
+                  Get in Touch
+                </Button>
+              </Flex>
+
+              {/* Social & Direct Links Row */}
+              <Flex
+                mt={7}
+                pt={5}
+                w="100%"
+                borderTop="1px solid"
+                borderColor={borderColor}
+                gap={{ base: 4, md: 6 }}
+                align="center"
+                flexWrap="wrap"
+              >
+                <HStack spacing={3}>
+                  {socialLinks.map(({ icon, href, label, external }) => (
+                    <Link
+                      key={label}
+                      href={href}
+                      isExternal={external}
+                      aria-label={label}
+                      p={2}
+                      borderRadius="full"
+                      color={textColor}
+                      bg={subtleBg}
+                      display="inline-flex"
+                      alignItems="center"
+                      justifyContent="center"
+                      transition="all 0.18s ease"
+                      _hover={{ opacity: 0.8, transform: 'translateY(-1px)' }}
+                    >
+                      <Icon as={icon} boxSize={4} />
+                    </Link>
+                  ))}
+                </HStack>
+
+                <HStack spacing={2} fontSize="xs" fontFamily="mono" color={mutedColor} flexWrap="wrap">
+                  <Text display={{ base: 'none', md: 'inline' }}>{PROFILE.location}</Text>
+                  <Text display={{ base: 'none', md: 'inline' }} aria-hidden="true">
+                    ·
+                  </Text>
+                  <Link href={PROFILE.emailHref} color="inherit" _hover={{ color: textColor }}>
+                    {PROFILE.email}
                   </Link>
-                ))}
+                </HStack>
               </Flex>
             </VStack>
 
-            <Image
-              src={personalPhoto}
-              alt="Andrew Xiong"
-              width={{ base: '180px', md: '240px' }}
-              height={{ base: '220px', md: '300px' }}
-              objectFit="cover"
-              objectPosition="center"
+            {/* Desktop Framed Portrait Card */}
+            <Box
+              display={{ base: 'none', md: 'block' }}
+              w="272px"
+              flexShrink={0}
+              bg={surfaceBg}
               border="1px solid"
               borderColor={borderColor}
-              borderRadius="24px"
-              boxShadow="0 20px 55px rgba(0, 0, 0, 0.14)"
-              transition="transform 0.2s ease"
-              _hover={{ transform: 'translateY(-4px)' }}
-            />
+              borderRadius="3xl"
+              p={2.5}
+              boxShadow={cardShadow}
+            >
+              <Box borderRadius="2xl" overflow="hidden" h="308px" bg={subtleBg}>
+                <Image
+                  src={personalPhoto}
+                  alt={PROFILE.name}
+                  w="100%"
+                  h="100%"
+                  objectFit="cover"
+                  objectPosition="center 22%"
+                />
+              </Box>
+              <Flex justify="space-between" align="center" px={2} pt={3} pb={1}>
+                <Box>
+                  <Text fontSize="xs" fontWeight="700" color={textColor}>
+                    Full-Stack & Applied AI
+                  </Text>
+                  <Text fontSize="11px" fontFamily="mono" color={mutedColor}>
+                    B.S. CS · Metro State &apos;26
+                  </Text>
+                </Box>
+                <Box
+                  w="8px"
+                  h="8px"
+                  borderRadius="full"
+                  bg={highlightColor}
+                  title="Available for new-grad roles"
+                />
+              </Flex>
+            </Box>
           </Stack>
 
-          <Flex
-            mt={{ base: 12, md: 16 }}
-            pt={5}
-            borderTop="1px solid"
-            borderColor={borderColor}
-            gap={{ base: 3, md: 6 }}
-            flexWrap="wrap"
-            color={mutedColor}
-            fontSize="sm"
+          {/* Verified Résumé Impact Strip */}
+          <SimpleGrid
+            columns={{ base: 2, lg: 4 }}
+            spacing={{ base: 3, md: 4 }}
+            mt={{ base: 8, md: 12 }}
           >
-            <Text>Minneapolis, Minnesota</Text>
-            <Text>Open to new-grad roles</Text>
-            <Link href="mailto:xiongandrew02@gmail.com" color="inherit">xiongandrew02@gmail.com</Link>
-          </Flex>
+            {IMPACT_HIGHLIGHTS.map((item) => (
+              <Box
+                key={item.label}
+                bg={surfaceBg}
+                border="1px solid"
+                borderColor={borderColor}
+                borderRadius="2xl"
+                p={{ base: 4, md: 5 }}
+                boxShadow={cardShadow}
+              >
+                <Text
+                  fontFamily="mono"
+                  fontSize={{ base: 'xl', md: '2xl' }}
+                  fontWeight="700"
+                  letterSpacing="-0.03em"
+                  color={textColor}
+                >
+                  {item.value}
+                </Text>
+                <Text fontSize="sm" fontWeight="600" color={textColor} mt={1}>
+                  {item.label}
+                </Text>
+                <Text fontSize="xs" color={mutedColor} mt={0.5} lineHeight="1.5">
+                  {item.detail}
+                </Text>
+              </Box>
+            ))}
+          </SimpleGrid>
         </Container>
       </Box>
 
-      <RelevantWorkExperience />
-
-      <Container maxW="1200px" px={{ base: 5, md: 8 }} py={14} position="relative" zIndex={1}>
-        <VStack spacing={10} w="100%">
-          <Heading
-            as="h2"
-            fontSize={{ base: '3xl', md: '4xl' }}
-            letterSpacing="-0.045em"
-            textAlign="center"
+      {/* Featured Projects Section */}
+      <Box as="section" id="featured-projects" py={{ base: 12, md: 16 }} position="relative" zIndex={1}>
+        <Container maxW="1120px" px={{ base: 5, md: 8 }}>
+          <Flex
+            direction={{ base: 'column', md: 'row' }}
+            justify="space-between"
+            align={{ base: 'flex-start', md: 'flex-end' }}
+            gap={4}
+            mb={{ base: 7, md: 9 }}
           >
-            Featured Projects
-          </Heading>
-          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={7} w="100%" alignItems="stretch">
-            {featuredProjects.map((project, index) => (
-              <MotionBox
-                key={project.title}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+            <Box maxW="640px">
+              <Text
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="600"
+                letterSpacing="0.08em"
+                textTransform="uppercase"
+                color={highlightColor}
+                mb={2}
               >
-                <ProjectCard {...project} />
-              </MotionBox>
+                Featured Projects
+              </Text>
+              <Heading
+                as="h2"
+                fontSize={{ base: '2xl', md: '3xl' }}
+                letterSpacing="-0.035em"
+                color={textColor}
+                mb={2}
+              >
+                Selected systems I&apos;ve built end to end.
+              </Heading>
+              <Text fontSize="md" color={mutedColor}>
+                Concise highlights below—dive into full architecture and documentation via GitHub READMEs.
+              </Text>
+            </Box>
+
+            <Button
+              as={RouterLink}
+              to="/projects"
+              variant="outline"
+              borderColor={borderColor}
+              bg={surfaceBg}
+              borderRadius="full"
+              size="sm"
+              px={4}
+              rightIcon={<FiArrowRight />}
+              fontWeight="600"
+              _hover={{ bg: subtleBg }}
+              flexShrink={0}
+            >
+              View all {projects.length} projects
+            </Button>
+          </Flex>
+
+          <SimpleGrid columns={{ base: 1, lg: 3 }} spacing={6} w="100%" alignItems="stretch">
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.title} {...project} />
             ))}
           </SimpleGrid>
-        </VStack>
-      </Container>
+        </Container>
+      </Box>
 
-      <Skills />
-      <Contact />
+      {/* Work Experience & Education */}
+      <Box position="relative" zIndex={1}>
+        <RelevantWorkExperience />
+      </Box>
+
+      {/* Technical Stack */}
+      <Box position="relative" zIndex={1}>
+        <Skills />
+      </Box>
+
+      {/* Contact */}
+      <Box position="relative" zIndex={1}>
+        <Contact />
+      </Box>
     </Box>
   );
 }

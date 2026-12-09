@@ -8,8 +8,8 @@ import theme from './theme';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
+    <ColorModeScript initialColorMode={theme.config?.initialColorMode || 'light'} />
     <ChakraProvider theme={theme}>
-      <ColorModeScript initialColorMode={theme.config?.initialColorMode || 'light'} />
       <App />
     </ChakraProvider>
   </React.StrictMode>

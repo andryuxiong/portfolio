@@ -7,8 +7,8 @@ export default function RouteFocus() {
   useEffect(() => {
     const target = hash === '#contact' ? document.getElementById('contact') : null;
     if (target) {
-      target.scrollIntoView({ block: 'start' });
       target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
     } else {
       window.scrollTo(0, 0);
       document.getElementById('main-content')?.focus({ preventScroll: true });

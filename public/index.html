@@ -4,73 +4,114 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    
+    <meta name="theme-color" content="#09090B" />
+
     <!-- Primary SEO Meta Tags -->
-    <meta name="description" content="Andrew Xiong is a software engineer building full-stack systems, RAG evaluation tools, data pipelines, and applied AI products." />
-    <meta name="keywords" content="Andrew Xiong, Software Engineer, Full Stack Developer, React, TypeScript, FastAPI, Python, RAG Evaluation, Supabase, PostgreSQL" />
+    <meta
+      name="description"
+      content="Andrew Xiong is a computer science graduate and software engineer building full-stack web/desktop systems, RAG evaluation platforms, and applied-AI products."
+    />
+    <meta
+      name="keywords"
+      content="Andrew Xiong, Software Engineer, AI Software Engineer, Full Stack Developer, Python, TypeScript, React, Electron, FastAPI, RAG, llama.cpp, QLoRA, AWS, Docker, PostgreSQL, Supabase"
+    />
     <meta name="author" content="Andrew Xiong" />
     <meta name="robots" content="index, follow" />
-    
+
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://iamandrew.dev/" />
-    <meta property="og:title" content="Andrew Xiong - Software Engineer" />
-    <meta property="og:description" content="Full-stack and applied-AI engineering portfolio featuring reproducible RAG evaluation, evidence-backed data products, and mobile systems." />
+    <meta property="og:url" content="https://www.iamandrew.dev/" />
+    <meta property="og:title" content="Andrew Xiong — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack and applied-AI engineering portfolio featuring RAG evaluation, commerce intelligence, privacy-first mobile infrastructure, and semiconductor AI tools."
+    />
     <meta property="og:site_name" content="Andrew Xiong Portfolio" />
-    
+
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://iamandrew.dev/" />
-    <meta name="twitter:title" content="Andrew Xiong - Software Engineer Portfolio" />
-    <meta name="twitter:description" content="Software engineer building full-stack systems, RAG evaluation tools, and applied AI products." />
-    
+    <meta name="twitter:url" content="https://www.iamandrew.dev/" />
+    <meta name="twitter:title" content="Andrew Xiong — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software engineer building full-stack systems, reproducible RAG evaluation tools, and applied-AI products."
+    />
+
     <!-- Additional Meta Tags -->
     <meta name="format-detection" content="telephone=no" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Structured Data for SEO -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Andrew Xiong",
-      "jobTitle": "Software Engineer",
-      "description": "Computer science graduate with experience in full-stack systems, RAG evaluation, applied AI, and semiconductor engineering software.",
-      "url": "https://iamandrew.dev",
-      "sameAs": [
-        "https://github.com/andryuxiong",
-        "https://www.linkedin.com/in/andrew-xiong02/"
-      ],
-      "knowsAbout": ["React", "TypeScript", "Python", "FastAPI", "Java", "PostgreSQL", "RAG Evaluation", "LLM Inference", "Machine Learning", "Software Engineering"],
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Metropolitan State University"
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andrew Xiong",
+        "jobTitle": "Software Engineer",
+        "description": "Computer science graduate with experience in full-stack systems, RAG evaluation, local LLM inference, and semiconductor engineering software.",
+        "url": "https://www.iamandrew.dev",
+        "sameAs": [
+          "https://github.com/andryuxiong",
+          "https://www.linkedin.com/in/xiongandrew02/"
+        ],
+        "knowsAbout": [
+          "Python",
+          "TypeScript",
+          "React",
+          "Electron",
+          "React Native",
+          "FastAPI",
+          "SQLAlchemy",
+          "RAG",
+          "llama.cpp",
+          "QLoRA",
+          "RAGAS",
+          "AWS",
+          "Docker",
+          "PostgreSQL",
+          "PostGIS",
+          "Supabase"
+        ],
+        "alumniOf": [
+          {
+            "@type": "EducationalOrganization",
+            "name": "Metropolitan State University"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Century College"
+          }
+        ]
       }
-    }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <title>Andrew Xiong - Software Engineer</title>
+    <title>Andrew Xiong — Software Engineer</title>
+    <script>
+      (function () {
+        try {
+          var mode = window.localStorage.getItem('chakra-ui-color-mode');
+          if (mode === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+            document.documentElement.style.backgroundColor = '#09090B';
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <!-- <noscript>You need to enable JavaScript to run this app.</noscript> -->
+    <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>
