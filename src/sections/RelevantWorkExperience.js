@@ -1,279 +1,191 @@
-import {
-  Badge,
-  Box,
-  Container,
-  Flex,
-  Heading,
-  HStack,
-  Image,
-  ListItem,
-  SimpleGrid,
-  Tag,
-  TagLabel,
-  Text,
-  UnorderedList,
-  useColorModeValue,
-  VStack,
-} from '@chakra-ui/react';
+import { Box, Heading, Text, Container, Image, HStack, Badge, useBreakpointValue, useColorModeValue } from '@chakra-ui/react';
+import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
+import { motion } from 'framer-motion';
+import 'react-vertical-timeline-component/style.min.css';
 import trustedLogo from '../assets/projects/trusted-logo.png';
-import { EDUCATION } from '../data/profile';
 
-const internshipTech = [
-  'Python',
-  'TypeScript',
-  'React',
-  'Electron',
-  'FastAPI',
-  'RAG',
-  'Knowledge Graphs',
-  'llama.cpp',
-  'QLoRA',
-  'LLaMA · Qwen · Mixtral',
-];
-
-const internshipMetrics = [
-  '86% retrieval accuracy',
-  '30+ engineers adopting',
-  '70% less manual prep',
-  '$0 per-token API cost',
-];
-
-const internshipHighlights = [
-  'Engineered and shipped full-stack desktop and web applications with Electron, React, TypeScript, and FastAPI, integrating local open-source LLM streaming via llama.cpp to generate editable LaTeX, SVG, and PDF outputs at zero per-token API cost.',
-  'Built internal RAG and graph-database Q&A systems over semiconductor datasheets and process design kits (PDKs), reaching 86% retrieval accuracy on internal benchmarks and adoption by 30+ engineers.',
-  'Automated document ingestion and preprocessing pipelines (text extraction, chunking, and semantic tagging) for datasheets and PDKs, cutting manual preparation workload by 70%.',
-  'Developed a domain-adapted LLM parser for Liberty (.lib) hardware files to extract structured specifications directly, reducing reliance on costly EDA tools.',
-  'Fine-tuned locally hosted LLMs with QLoRA and benchmarked LLaMA, Qwen, and Mixtral models to balance token efficiency and inference latency for production deployment.',
-];
+const MotionBox = motion(Box);
 
 const RelevantWorkExperience = () => {
-  const surfaceBg = useColorModeValue('minimal.surface.light', 'minimal.surface.dark');
-  const subtleBg = useColorModeValue('minimal.subtle.light', 'minimal.subtle.dark');
-  const borderColor = useColorModeValue('minimal.border.light', 'minimal.border.dark');
-  const headingColor = useColorModeValue('minimal.text.light', 'minimal.text.dark');
-  const mutedColor = useColorModeValue('minimal.secondary.light', 'minimal.secondary.dark');
-  const highlightBg = useColorModeValue('rgba(15, 118, 110, 0.10)', 'rgba(52, 211, 153, 0.12)');
-  const highlightColor = useColorModeValue('#0F766E', '#34D399');
-  const tagColor = useColorModeValue('#334155', '#CBD5E1');
-  const cardShadow = useColorModeValue(
-    '0 10px 30px rgba(15, 23, 42, 0.05)',
-    '0 14px 36px rgba(0, 0, 0, 0.30)'
-  );
+  const accentColor = useColorModeValue('minimal.accent', 'minimal.secondary.dark'); 
+  
+  // Color values for consistent usage
+  const timelineLineColor = useColorModeValue('#000000', '#ffffff');
+  const contentBgColor = useColorModeValue('#ffffff', '#2d3748');
+  const contentTextColor = useColorModeValue('#000000', '#ffffff');
+  const contentBorderColor = useColorModeValue('#000000', '#ffffff');
+  const badgeBgColor = useColorModeValue('#000000', '#ffffff');
+  const badgeTextColor = useColorModeValue('#ffffff', '#000000');
+  const dateTextColor = useColorModeValue('#000000', '#ffffff');
+
+  // Responsive icon size and position
+  const iconSize = useBreakpointValue({ base: '80px', md: '85px' });
+  const iconLeft = useBreakpointValue({ base: '-32px', md: '-35px' });
 
   return (
-    <Box as="section" id="relevant-work-experience" py={{ base: 12, md: 16 }}>
-      <Container maxW="1120px" px={{ base: 5, md: 8 }}>
-        {/* Section Header */}
-        <Box mb={{ base: 7, md: 9 }}>
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="600"
-            letterSpacing="0.08em"
-            textTransform="uppercase"
-            color={highlightColor}
-            mb={2}
-          >
-            Experience
-          </Text>
-          <Heading
-            as="h2"
-            fontSize={{ base: '2xl', md: '3xl' }}
-            letterSpacing="-0.035em"
-            color={headingColor}
-          >
-            Where I&apos;ve shipped production software.
-          </Heading>
-        </Box>
-
-        {/* Primary Experience Card */}
-        <Box
-          bg={surfaceBg}
-          border="1px solid"
-          borderColor={borderColor}
-          borderRadius="2xl"
-          p={{ base: 5, md: 8 }}
-          boxShadow={cardShadow}
+    <MotionBox 
+      id="relevant-work-experience" 
+      py={{ base: 8, md: 10 }} 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+    >
+      <style>
+        {`
+          .custom-timeline-element .vertical-timeline-element-content {
+            margin-top: 30px !important;
+            margin-bottom: 0 !important;
+          }
+          @media (max-width: 600px) {
+            .custom-timeline-element .vertical-timeline-element-content {
+              margin-top: 20px !important;
+              margin-bottom: 24px !important;
+              padding-left: 10px !important;
+              padding-right: 10px !important;
+            }
+            .vertical-timeline::before {
+              left: 40px !important;
+            }
+          }
+          .vertical-timeline::before {
+            left: 7px !important;
+          }
+            .vertical-timeline-element-content-arrow {
+            top: 32px !important;
+          }
+        `}
+      </style>
+      <Container maxW="container.md" px={{ base: 2, md: 6 }}>
+        <Heading
+          as="h2"
+          size="lg"
+          borderBottom="2px solid"
+          borderColor={accentColor}
+          pb={1}
+          fontWeight="semibold"
+          mb={8}
         >
-          <Flex
-            direction={{ base: 'column', md: 'row' }}
-            justify="space-between"
-            align={{ base: 'flex-start', md: 'center' }}
-            gap={4}
-            pb={6}
-            borderBottom="1px solid"
-            borderColor={borderColor}
+          Relevant Work Experience
+        </Heading>
+        <Box pl={{ base: 8, md: 0 }}>
+          <VerticalTimeline
+            lineColor={timelineLineColor}
+            layout={'1-column-left'}
+            animate={true}
           >
-            <Flex direction={{ base: 'column', sm: 'row' }} align={{ base: 'flex-start', sm: 'center' }} gap={4}>
-              <Box
-                bg="white"
-                border="1px solid"
-                borderColor="rgba(15, 23, 42, 0.10)"
-                borderRadius="xl"
-                px={3.5}
-                py={2}
-                flexShrink={0}
-              >
-                <Image
-                  src={trustedLogo}
-                  alt="Trusted Semiconductor Solutions logo"
-                  h={{ base: '28px', md: '34px' }}
-                  w="auto"
-                  objectFit="contain"
-                />
-              </Box>
-              <Box>
-                <Heading as="h3" fontSize={{ base: 'lg', md: 'xl' }} letterSpacing="-0.02em" color={headingColor}>
+            <VerticalTimelineElement
+              className="vertical-timeline-element--work custom-timeline-element"
+              contentStyle={{ 
+                background: contentBgColor, 
+                color: contentTextColor,
+                border: `2px solid ${contentBorderColor}`,
+                padding: '24px 24px',
+                paddingLeft: '24px',
+                paddingRight: '24px',
+              }}
+              contentArrowStyle={{ 
+                borderRight: `7px solid ${contentBorderColor}`
+              }}
+              date="May 2025 - August 2025 | Minneapolis, MN"
+              dateStyle={{
+                color: dateTextColor,
+                fontWeight: '600'
+              }}
+              iconStyle={{
+                background: '#ffffff',
+                color: '#000000',
+                border: `2px solid ${contentBorderColor}`,
+                width: iconSize,
+                height: iconSize,
+                left: iconLeft,
+              }}
+              icon={
+                <MotionBox
+                  whileHover={{ scale: 1.05, rotate: 2 }}
+                  transition={{ duration: 0.3 }}
+                  boxShadow={useColorModeValue('0 4px 12px rgba(0, 0, 0, 0.1)', '0 4px 12px rgba(255, 255, 255, 0.1)')}
+                  borderRadius="50%"
+                >
+                  <Image
+                    padding="1px"
+                    paddingLeft="1px"
+                    borderRadius="50%"
+                    src={trustedLogo}
+                    alt="Trusted Semiconductor Solutions logo"
+                    width={iconSize}
+                    height={iconSize}
+                    objectFit="contain"
+                  />
+                </MotionBox>
+              }
+            >
+              <Box mb={{ base: 4, md: 0 }}>
+                <Heading as="h3" size="md" mb={1} color={contentTextColor}>
+                  Trusted Semiconductor Solutions
+                </Heading>
+                <Heading 
+                  as={'h4'} 
+                  size={'lg'} 
+                  mb={2}
+                  fontWeight="bold"
+                  color={contentTextColor}
+                  letterSpacing="tight"
+                >
                   AI Software Engineer Intern
                 </Heading>
-                <Text fontSize="md" fontWeight="500" color={mutedColor}>
-                  Trusted Semiconductor Solutions
+                
+                <HStack spacing={3} mb={2} mt={0} flexWrap="wrap">
+                </HStack>
+                
+                <HStack spacing={2} flexWrap="wrap" mb={2}>
+                  {[
+                    'Python', 'TypeScript', 'React', 'Electron', 'FastAPI', 'RAG', 'Graph Data', 'llama.cpp', 'QLoRA'
+                  ].map((tech, idx) => (
+                    <MotionBox
+                      key={idx}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.3, delay: idx * 0.1 }}
+                    >
+                      <Badge 
+                        bg={badgeBgColor}
+                        color={badgeTextColor}
+                        variant="solid" 
+                        fontSize="0.85em"
+                        px={2}
+                        py={1}
+                        borderRadius="md"
+                        _hover={{
+                          transform: 'scale(1.05)',
+                          transition: 'all 0.2s'
+                        }}
+                      >
+                        {tech}
+                      </Badge>
+                    </MotionBox>
+                  ))}
+                </HStack>
+                
+                <Text mb={3} color={contentTextColor}>
+                  Engineered and shipped full-stack desktop and web applications using Electron, React, TypeScript, and FastAPI, integrating local open-source LLM streaming via llama.cpp to generate editable LaTeX, SVG, and PDF output for engineering and marketing teams at zero per-token API cost.
+                </Text>
+                <Text mb={3} color={contentTextColor}>
+                  Engineered internal RAG and graph-database search systems for real-time Q&amp;A over semiconductor datasheets and process design kits (PDKs), achieving 86% retrieval accuracy on internal benchmarks and adoption by 30+ engineers.
+                </Text>
+                <Text mb={3} color={contentTextColor}>
+                  Built automated document ingestion and preprocessing pipelines (text extraction, chunking, and semantic tagging) to cut manual workload by 70%, and developed a domain-adapted Liberty (.lib) parsing tool so engineers could query hardware specifications directly with less reliance on costly EDA tools.
+                </Text>
+                <Text mb={3} color={contentTextColor}>
+                  Fine-tuned locally hosted LLMs via QLoRA and benchmarked LLaMA, Qwen, and Mixtral models to optimize token efficiency and inference speed for production deployment.
                 </Text>
               </Box>
-            </Flex>
-
-            <VStack align={{ base: 'flex-start', md: 'flex-end' }} spacing={0.5} flexShrink={0}>
-              <Text fontFamily="mono" fontSize="xs" fontWeight="600" color={headingColor}>
-                May 2025 – August 2025
-              </Text>
-              <Text fontFamily="mono" fontSize="xs" color={mutedColor}>
-                Minneapolis, MN
-              </Text>
-            </VStack>
-          </Flex>
-
-          {/* Verified Impact Chips */}
-          <Flex wrap="wrap" gap={2} mt={5} mb={5}>
-            {internshipMetrics.map((metric) => (
-              <Badge
-                key={metric}
-                bg={highlightBg}
-                color={highlightColor}
-                fontFamily="mono"
-                fontSize="11px"
-                fontWeight="600"
-                px={3}
-                py={1}
-                borderRadius="full"
-                textTransform="none"
-              >
-                {metric}
-              </Badge>
-            ))}
-          </Flex>
-
-          {/* Web-adapted Bullets */}
-          <UnorderedList spacing={3} pl={4} color={mutedColor} fontSize={{ base: 'sm', md: 'md' }} lineHeight="1.7">
-            {internshipHighlights.map((item) => (
-              <ListItem key={item}>{item}</ListItem>
-            ))}
-          </UnorderedList>
-
-          {/* Tech Stack */}
-          <Flex wrap="wrap" gap={2} mt={6} pt={5} borderTop="1px solid" borderColor={borderColor}>
-            {internshipTech.map((tech) => (
-              <Tag
-                key={tech}
-                size="sm"
-                borderRadius="md"
-                bg={subtleBg}
-                color={tagColor}
-                fontFamily="mono"
-                fontSize="11px"
-                px={2.5}
-                py={1}
-              >
-                <TagLabel>{tech}</TagLabel>
-              </Tag>
-            ))}
-          </Flex>
-        </Box>
-
-        {/* Education Band */}
-        <Box mt={{ base: 10, md: 12 }} id="education">
-          <Text
-            fontFamily="mono"
-            fontSize="xs"
-            fontWeight="600"
-            letterSpacing="0.08em"
-            textTransform="uppercase"
-            color={highlightColor}
-            mb={4}
-          >
-            Education
-          </Text>
-
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5}>
-            {EDUCATION.map((edu) => (
-              <Box
-                key={edu.school}
-                bg={surfaceBg}
-                border="1px solid"
-                borderColor={borderColor}
-                borderRadius="2xl"
-                p={{ base: 5, md: 6 }}
-                boxShadow={cardShadow}
-              >
-                <Flex justify="space-between" align="flex-start" gap={3} flexWrap="wrap">
-                  <Box>
-                    <Heading as="h3" fontSize="lg" letterSpacing="-0.02em" color={headingColor}>
-                      {edu.school}
-                    </Heading>
-                    <Text fontSize="sm" fontWeight="500" color={mutedColor} mt={0.5}>
-                      {edu.degree}
-                    </Text>
-                  </Box>
-
-                  <Badge
-                    bg={highlightBg}
-                    color={highlightColor}
-                    fontFamily="mono"
-                    fontSize="11px"
-                    fontWeight="600"
-                    px={2.5}
-                    py={1}
-                    borderRadius="full"
-                    textTransform="none"
-                  >
-                    {edu.honor}
-                  </Badge>
-                </Flex>
-
-                <HStack spacing={2} mt={3} fontFamily="mono" fontSize="xs" color={mutedColor}>
-                  <Text>{edu.graduation}</Text>
-                  <Text aria-hidden="true">·</Text>
-                  <Text>{edu.location}</Text>
-                </HStack>
-
-                {edu.coursework.length > 0 && (
-                  <Box mt={4} pt={4} borderTop="1px solid" borderColor={borderColor}>
-                    <Text fontSize="xs" fontWeight="600" color={headingColor} mb={2}>
-                      Core Coursework
-                    </Text>
-                    <Flex wrap="wrap" gap={1.5}>
-                      {edu.coursework.map((course) => (
-                        <Tag
-                          key={course}
-                          size="sm"
-                          borderRadius="md"
-                          bg={subtleBg}
-                          color={tagColor}
-                          fontSize="11px"
-                          px={2.5}
-                          py={1}
-                        >
-                          <TagLabel>{course}</TagLabel>
-                        </Tag>
-                      ))}
-                    </Flex>
-                  </Box>
-                )}
-              </Box>
-            ))}
-          </SimpleGrid>
+            </VerticalTimelineElement>
+          </VerticalTimeline>
         </Box>
       </Container>
-    </Box>
+    </MotionBox>
   );
 };
 

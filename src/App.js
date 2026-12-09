@@ -9,17 +9,17 @@ import NotFound from './pages/NotFound';
 
 function App() {
   return (
-    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <Router>
       <NavBar />
       <RouteFocus />
       <main id="main-content" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<AskAndrew />} />
-          <Route path="/ask-andrew" element={<AskAndrew />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/about" element={<AskAndrew />} />
+        <Route path="/ask-andrew" element={<AskAndrew />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       </main>
       <Footer />
     </Router>
